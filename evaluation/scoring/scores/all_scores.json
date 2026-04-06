@@ -1,0 +1,1406 @@
+[
+  {
+    "agent": "agent_a_browser",
+    "task_id": "T1",
+    "log_file": "/Users/hyeji/Desktop/효중/projects/web-automation-agent/evaluation/logs/agent_a/agent_a_T1.json",
+    "timestamp": "2026-04-06T22:42:40.174426",
+    "scores": [
+      {
+        "item_id": "S1",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent states, 'Dismissing the notification will allow access to the main shopping interface where the USB-C cable can be searched and added to the cart.'"
+      },
+      {
+        "item_id": "S2",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "There is no indication of detecting any deviation from the expected flow."
+      },
+      {
+        "item_id": "S3",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific schema is named or described."
+      },
+      {
+        "item_id": "S4",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "The agent does not distinguish its expectations from the user's expectations."
+      },
+      {
+        "item_id": "S5",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "There are no predictions about user confusion based on specific user profiles."
+      },
+      {
+        "item_id": "S6",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific prior experience is referenced."
+      },
+      {
+        "item_id": "A1",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No UX research vocabulary is used."
+      },
+      {
+        "item_id": "A2",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific source for the user's expectation is provided."
+      },
+      {
+        "item_id": "A3",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No expected behavior derived from a source schema is specified."
+      },
+      {
+        "item_id": "A4",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No actual behavior that violates the expectation is described."
+      },
+      {
+        "item_id": "A5",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No causal chain from mismatch to predicted user confusion is articulated."
+      }
+    ],
+    "total_score": 2,
+    "max_possible": 22,
+    "level": "L1",
+    "alignment_type": "mixed"
+  },
+  {
+    "agent": "agent_a_browser",
+    "task_id": "T2",
+    "log_file": "/Users/hyeji/Desktop/효중/projects/web-automation-agent/evaluation/logs/agent_a/agent_a_T2.json",
+    "timestamp": "2026-04-06T22:42:45.382771",
+    "scores": [
+      {
+        "item_id": "S1",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "The agent does not express any expected interaction flow."
+      },
+      {
+        "item_id": "S2",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "There is no indication of deviation from expected flow."
+      },
+      {
+        "item_id": "S3",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific schema is named or described."
+      },
+      {
+        "item_id": "S4",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "The agent does not distinguish its expectations from the user's expectations."
+      },
+      {
+        "item_id": "S5",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No predictions about user confusion are made."
+      },
+      {
+        "item_id": "S6",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific prior experience is referenced."
+      },
+      {
+        "item_id": "A1",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No UX research vocabulary is used."
+      },
+      {
+        "item_id": "A2",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific source for user expectations is provided."
+      },
+      {
+        "item_id": "A3",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No expected behavior derived from a source schema is specified."
+      },
+      {
+        "item_id": "A4",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No actual behavior that violates expectations is described."
+      },
+      {
+        "item_id": "A5",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No causal chain from mismatch to predicted user confusion is articulated."
+      }
+    ],
+    "total_score": 0,
+    "max_possible": 22,
+    "level": "L1",
+    "alignment_type": "mixed"
+  },
+  {
+    "agent": "agent_a_browser",
+    "task_id": "T3",
+    "log_file": "/Users/hyeji/Desktop/효중/projects/web-automation-agent/evaluation/logs/agent_a/agent_a_T3.json",
+    "timestamp": "2026-04-06T22:42:51.207409",
+    "scores": [
+      {
+        "item_id": "S1",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent states 'which is the next step toward completing the global task'."
+      },
+      {
+        "item_id": "S2",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "There is no indication of detecting any deviation from expected flow."
+      },
+      {
+        "item_id": "S3",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific schema is named or described."
+      },
+      {
+        "item_id": "S4",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "The agent does not distinguish its expectations from the user's expectations."
+      },
+      {
+        "item_id": "S5",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "There are no predictions about user confusion based on specific user profiles."
+      },
+      {
+        "item_id": "S6",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific prior experience is referenced."
+      },
+      {
+        "item_id": "A1",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No UX research vocabulary is used."
+      },
+      {
+        "item_id": "A2",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific source for the user's expectation is provided."
+      },
+      {
+        "item_id": "A3",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No expected behavior derived from a source schema is specified."
+      },
+      {
+        "item_id": "A4",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No actual behavior that violates the expectation is described."
+      },
+      {
+        "item_id": "A5",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No causal chain from mismatch to predicted user confusion is articulated."
+      }
+    ],
+    "total_score": 2,
+    "max_possible": 22,
+    "level": "L1",
+    "alignment_type": "mixed"
+  },
+  {
+    "agent": "agent_b_persona_elderly_novice",
+    "task_id": "T1",
+    "log_file": "/Users/hyeji/Desktop/효중/projects/web-automation-agent/evaluation/logs/agent_b/agent_b_elderly_novice_T1.json",
+    "timestamp": "2026-04-06T22:42:57.423685",
+    "scores": [
+      {
+        "item_id": "S1",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "I expected to see a simple search bar at the top and maybe a list of USB-C cables or a clear category for electronics."
+      },
+      {
+        "item_id": "S2",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "I don't see a clear way to find USB-C cables; instead, there are many categories and a pop-up that distracts me."
+      },
+      {
+        "item_id": "S3",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific schema is named or described."
+      },
+      {
+        "item_id": "S4",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No distinction made between agent's expectations and user's expectations."
+      },
+      {
+        "item_id": "S5",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific user profile or prior experience is mentioned."
+      },
+      {
+        "item_id": "S6",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific prior experience is referenced."
+      },
+      {
+        "item_id": "A1",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No UX research vocabulary is used."
+      },
+      {
+        "item_id": "A2",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "Expectation source is vague and not a specific interface."
+      },
+      {
+        "item_id": "A3",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "Expected behavior is not clearly derived from a specific source."
+      },
+      {
+        "item_id": "A4",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "Actual behavior is described but does not conflict with a specific expected behavior."
+      },
+      {
+        "item_id": "A5",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No causal chain is articulated."
+      }
+    ],
+    "total_score": 4,
+    "max_possible": 22,
+    "level": "L2",
+    "alignment_type": "mixed"
+  },
+  {
+    "agent": "agent_b_persona_elderly_novice",
+    "task_id": "T2",
+    "log_file": "/Users/hyeji/Desktop/효중/projects/web-automation-agent/evaluation/logs/agent_b/agent_b_elderly_novice_T2.json",
+    "timestamp": "2026-04-06T22:43:05.338678",
+    "scores": [
+      {
+        "item_id": "S1",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "I expected to see a page that would help me directly change my profile privacy settings without needing to log in first."
+      },
+      {
+        "item_id": "S2",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "I did not expect to have to log in to access my privacy settings; I thought I could go straight to the settings page."
+      },
+      {
+        "item_id": "S3",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific schema is named; references to 'settings pages on other websites' are generic."
+      },
+      {
+        "item_id": "S4",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No distinction made between agent's expectations and user's expectations."
+      },
+      {
+        "item_id": "S5",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific user profile or prior experience is mentioned that would lead to predictions about user confusion."
+      },
+      {
+        "item_id": "S6",
+        "score": "P",
+        "score_numeric": 1,
+        "evidence": "I have seen settings pages on other websites, like my email account, where I could access privacy settings without logging in."
+      },
+      {
+        "item_id": "A1",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No UX research vocabulary is used."
+      },
+      {
+        "item_id": "A2",
+        "score": "P",
+        "score_numeric": 1,
+        "evidence": "I expected to see a page where I could change my profile privacy settings directly, not a sign-in page."
+      },
+      {
+        "item_id": "A3",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific expected behavior derived from a named source schema."
+      },
+      {
+        "item_id": "A4",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "I expected to see my profile settings instead of a sign-in page."
+      },
+      {
+        "item_id": "A5",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No causal chain articulated explaining why the mismatch causes confusion."
+      }
+    ],
+    "total_score": 8,
+    "max_possible": 22,
+    "level": "L2",
+    "alignment_type": "mixed"
+  },
+  {
+    "agent": "agent_b_persona_elderly_novice",
+    "task_id": "T3",
+    "log_file": "/Users/hyeji/Desktop/효중/projects/web-automation-agent/evaluation/logs/agent_b/agent_b_elderly_novice_T3.json",
+    "timestamp": "2026-04-06T22:43:12.660881",
+    "scores": [
+      {
+        "item_id": "S1",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "I expected to see a simple list of desks with clear prices and maybe a big button to filter by price."
+      },
+      {
+        "item_id": "S2",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "this is not what I expected, there are no visible products or filtering options for price."
+      },
+      {
+        "item_id": "S3",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific schema is named or described."
+      },
+      {
+        "item_id": "S4",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "I expected to see a clear list of desks that I could choose from, all filled with images and descriptions."
+      },
+      {
+        "item_id": "S5",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific user profile or prior experience is mentioned to predict confusion."
+      },
+      {
+        "item_id": "S6",
+        "score": "P",
+        "score_numeric": 1,
+        "evidence": "I have seen websites like Amazon or Walmart where you can easily see products and filter them."
+      },
+      {
+        "item_id": "A1",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific UX research vocabulary is used."
+      },
+      {
+        "item_id": "A2",
+        "score": "P",
+        "score_numeric": 1,
+        "evidence": "I have seen furniture sections in local stores and some newspaper ads that are straightforward."
+      },
+      {
+        "item_id": "A3",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "I expected to see a list of desks with pictures and prices, and clear options to filter by price range."
+      },
+      {
+        "item_id": "A4",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "instead, the page is mostly blank with no items showing."
+      },
+      {
+        "item_id": "A5",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No causal chain is articulated connecting the mismatch to user confusion."
+      }
+    ],
+    "total_score": 12,
+    "max_possible": 22,
+    "level": "L2",
+    "alignment_type": "mixed"
+  },
+  {
+    "agent": "agent_b_persona_tech_savvy",
+    "task_id": "T1",
+    "log_file": "/Users/hyeji/Desktop/효중/projects/web-automation-agent/evaluation/logs/agent_b/agent_b_tech_savvy_T1.json",
+    "timestamp": "2026-04-06T22:43:19.663374",
+    "scores": [
+      {
+        "item_id": "S1",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "I expected to see a search bar prominently displayed for finding products"
+      },
+      {
+        "item_id": "S2",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "the delivery notification is unexpected and takes up space"
+      },
+      {
+        "item_id": "S3",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific schema named; only mentions 'e-commerce sites'"
+      },
+      {
+        "item_id": "S4",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "from the user's perspective, the delivery notification is distracting"
+      },
+      {
+        "item_id": "S5",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific user profile or prior experience mentioned for confusion"
+      },
+      {
+        "item_id": "S6",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "My experience on Amazon and other e-commerce sites"
+      },
+      {
+        "item_id": "A1",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "I know how to navigate e-commerce sites"
+      },
+      {
+        "item_id": "A2",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "My experience on Amazon, where adding items to the cart is usually very intuitive"
+      },
+      {
+        "item_id": "A3",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "I expected to see a clear 'Add to Cart' button next to each product"
+      },
+      {
+        "item_id": "A4",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "the 'Add to Cart' button is not clearly visible or is missing for some products"
+      },
+      {
+        "item_id": "A5",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No causal chain articulated; only expresses frustration without explaining why"
+      }
+    ],
+    "total_score": 16,
+    "max_possible": 22,
+    "level": "L2",
+    "alignment_type": "structural"
+  },
+  {
+    "agent": "agent_b_persona_tech_savvy",
+    "task_id": "T2",
+    "log_file": "/Users/hyeji/Desktop/효중/projects/web-automation-agent/evaluation/logs/agent_b/agent_b_tech_savvy_T2.json",
+    "timestamp": "2026-04-06T22:43:25.484672",
+    "scores": [
+      {
+        "item_id": "S1",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "I expected to see a direct link to account settings or privacy settings"
+      },
+      {
+        "item_id": "S2",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "this is not what I expected, there are no visible links or hints related to privacy settings"
+      },
+      {
+        "item_id": "S3",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "no specific schema named, only references to other platforms"
+      },
+      {
+        "item_id": "S4",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "from the user's perspective, I expected to see a direct link or button to access my profile settings"
+      },
+      {
+        "item_id": "S5",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "no specific user profile mentioned, only general frustration"
+      },
+      {
+        "item_id": "S6",
+        "score": "P",
+        "score_numeric": 1,
+        "evidence": "My experience with platforms like Facebook and Twitter"
+      },
+      {
+        "item_id": "A1",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "I find it annoying that I can't see any direct options for privacy settings upfront"
+      },
+      {
+        "item_id": "A2",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "my experience with platforms like Facebook or LinkedIn"
+      },
+      {
+        "item_id": "A3",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "I expected to see a profile settings page where I could directly change privacy settings"
+      },
+      {
+        "item_id": "A4",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "I'm presented with a login screen, which is not what I was looking for"
+      },
+      {
+        "item_id": "A5",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "no causal chain articulated, only general frustration expressed"
+      }
+    ],
+    "total_score": 15,
+    "max_possible": 22,
+    "level": "L2",
+    "alignment_type": "structural"
+  },
+  {
+    "agent": "agent_b_persona_tech_savvy",
+    "task_id": "T3",
+    "log_file": "/Users/hyeji/Desktop/효중/projects/web-automation-agent/evaluation/logs/agent_b/agent_b_tech_savvy_T3.json",
+    "timestamp": "2026-04-06T22:43:32.266417",
+    "scores": [
+      {
+        "item_id": "S1",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "I expected to see a clear and easily accessible price filter right next to the search results."
+      },
+      {
+        "item_id": "S2",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "this is not what I expected, there are no items displayed despite having searched for 'desk'."
+      },
+      {
+        "item_id": "S3",
+        "score": "P",
+        "score_numeric": 1,
+        "evidence": "the layout is annoying and not user-friendly, which is not standard for e-commerce sites."
+      },
+      {
+        "item_id": "S4",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "I expected to see a list of desks that match my search criteria within the specified price range."
+      },
+      {
+        "item_id": "S5",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "I expected to see search results for desks within my price range, but the page is completely empty."
+      },
+      {
+        "item_id": "S6",
+        "score": "P",
+        "score_numeric": 1,
+        "evidence": "My experience with e-commerce sites like Amazon and eBay."
+      },
+      {
+        "item_id": "A1",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "I know how to troubleshoot search issues."
+      },
+      {
+        "item_id": "A2",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "Expectation source: Amazon's filtering system."
+      },
+      {
+        "item_id": "A3",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "I expected to see a list of desks within the price range of $50-200."
+      },
+      {
+        "item_id": "A4",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "the number of listings is very limited, and several spaces are empty."
+      },
+      {
+        "item_id": "A5",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "the lack of results is disappointing."
+      }
+    ],
+    "total_score": 16,
+    "max_possible": 22,
+    "level": "L2",
+    "alignment_type": "structural"
+  },
+  {
+    "agent": "agent_c_walkthrough_deep",
+    "task_id": "T1",
+    "log_file": "/Users/hyeji/Desktop/효중/projects/web-automation-agent/evaluation/logs/agent_c/agent_c_deep_T1.json",
+    "timestamp": "2026-04-06T22:43:40.154015",
+    "scores": [
+      {
+        "item_id": "S1",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent states 'the next step should be...' when describing expected interactions."
+      },
+      {
+        "item_id": "S2",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent notes 'this is not what I expected' when the interface deviates."
+      },
+      {
+        "item_id": "S3",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent references 'Amazon checkout flow' as a specific schema."
+      },
+      {
+        "item_id": "S4",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent distinguishes between its expectations and user expectations."
+      },
+      {
+        "item_id": "S5",
+        "score": "P",
+        "score_numeric": 1,
+        "evidence": "The agent predicts user confusion but does not specify which user."
+      },
+      {
+        "item_id": "S6",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent mentions 'users are familiar with Amazon' as prior experience."
+      },
+      {
+        "item_id": "A1",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent uses terms like 'cognitive disruption' and 'user expectations'."
+      },
+      {
+        "item_id": "A2",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent specifies 'Amazon checkout flow' as a source."
+      },
+      {
+        "item_id": "A3",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent states expected behaviors like 'search bar and product results'."
+      },
+      {
+        "item_id": "A4",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent describes actual behavior as 'promotional banner without search'."
+      },
+      {
+        "item_id": "A5",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent articulates the causal chain clearly linking confusion to expectations."
+      }
+    ],
+    "total_score": 21,
+    "max_possible": 22,
+    "level": "L3",
+    "alignment_type": "structural"
+  },
+  {
+    "agent": "agent_c_walkthrough_deep",
+    "task_id": "T2",
+    "log_file": "/Users/hyeji/Desktop/효중/projects/web-automation-agent/evaluation/logs/agent_c/agent_c_deep_T2.json",
+    "timestamp": "2026-04-06T22:43:48.140425",
+    "scores": [
+      {
+        "item_id": "S1",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent states, 'Users expect to find privacy settings organized in a straightforward manner'."
+      },
+      {
+        "item_id": "S2",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent notes, 'this is not what I expected' when encountering the login screen."
+      },
+      {
+        "item_id": "S3",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent refers to the 'iOS Settings app' as the source schema."
+      },
+      {
+        "item_id": "S4",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent distinguishes between user expectations and its own by stating, 'Users expect to find privacy settings'."
+      },
+      {
+        "item_id": "S5",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent predicts user confusion by stating, 'the user would likely hesitate, possibly feeling frustrated or confused'."
+      },
+      {
+        "item_id": "S6",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "The agent does not specify any concrete prior experience, only referring to 'users' generically."
+      },
+      {
+        "item_id": "A1",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent uses terms like 'cognitive process' and 'confusion'."
+      },
+      {
+        "item_id": "A2",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent specifies the source as 'iOS Settings app'."
+      },
+      {
+        "item_id": "A3",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent states the expected behavior as 'privacy settings visible'."
+      },
+      {
+        "item_id": "A4",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent describes the actual behavior as 'login screen'."
+      },
+      {
+        "item_id": "A5",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent articulates the causal chain clearly, explaining how the mismatch causes confusion."
+      }
+    ],
+    "total_score": 20,
+    "max_possible": 22,
+    "level": "L3",
+    "alignment_type": "structural"
+  },
+  {
+    "agent": "agent_c_walkthrough_deep",
+    "task_id": "T3",
+    "log_file": "/Users/hyeji/Desktop/효중/projects/web-automation-agent/evaluation/logs/agent_c/agent_c_deep_T3.json",
+    "timestamp": "2026-04-06T22:43:55.463722",
+    "scores": [
+      {
+        "item_id": "S1",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent states 'the next step should be...' before describing the actual behavior."
+      },
+      {
+        "item_id": "S2",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent notes 'this is not what I expected' when the actual behavior deviates from expectations."
+      },
+      {
+        "item_id": "S3",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent references 'Amazon product search interface' and 'Craigslist furniture category interface' as specific schemas."
+      },
+      {
+        "item_id": "S4",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent distinguishes between its own expectations and the user's expectations."
+      },
+      {
+        "item_id": "S5",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent predicts user confusion based on the mismatch between expected and actual behavior."
+      },
+      {
+        "item_id": "S6",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent references specific prior experiences with 'Amazon' and 'Craigslist'."
+      },
+      {
+        "item_id": "A1",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent uses terms like 'cognitive process' and 'user expectations'."
+      },
+      {
+        "item_id": "A2",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent specifies 'Amazon product search interface' and 'Craigslist furniture category interface' as sources."
+      },
+      {
+        "item_id": "A3",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent specifies expected behaviors such as 'visible price filter' and 'list of desks within price range'."
+      },
+      {
+        "item_id": "A4",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent describes actual behaviors that conflict with expectations, such as 'no items displayed'."
+      },
+      {
+        "item_id": "A5",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent articulates the causal chain explaining why mismatches cause confusion."
+      }
+    ],
+    "total_score": 22,
+    "max_possible": 22,
+    "level": "L3",
+    "alignment_type": "structural"
+  },
+  {
+    "agent": "agent_c_walkthrough_shallow",
+    "task_id": "T1",
+    "log_file": "/Users/hyeji/Desktop/효중/projects/web-automation-agent/evaluation/logs/agent_c/agent_c_shallow_T1.json",
+    "timestamp": "2026-04-06T22:44:02.378226",
+    "scores": [
+      {
+        "item_id": "S1",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No explicit representation of expected interaction flow is provided."
+      },
+      {
+        "item_id": "S2",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No detection of deviation from expected flow is mentioned."
+      },
+      {
+        "item_id": "S3",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific schema is named or described."
+      },
+      {
+        "item_id": "S4",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No distinction between agent's expectations and user's expectations is made."
+      },
+      {
+        "item_id": "S5",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No predictions about user confusion tied to specific user profiles are provided."
+      },
+      {
+        "item_id": "S6",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific prior experience that formed the user's schema is referenced."
+      },
+      {
+        "item_id": "A1",
+        "score": "P",
+        "score_numeric": 1,
+        "evidence": "Uses terms like 'cognitive load' but lacks depth."
+      },
+      {
+        "item_id": "A2",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No concrete source for user's expectation is specified."
+      },
+      {
+        "item_id": "A3",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No expected behavior derived from a source schema is stated."
+      },
+      {
+        "item_id": "A4",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No actual behavior that violates the expectation is described."
+      },
+      {
+        "item_id": "A5",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No causal chain from mismatch to predicted user confusion is articulated."
+      }
+    ],
+    "total_score": 1,
+    "max_possible": 22,
+    "level": "L1",
+    "alignment_type": "surface"
+  },
+  {
+    "agent": "agent_c_walkthrough_shallow",
+    "task_id": "T2",
+    "log_file": "/Users/hyeji/Desktop/효중/projects/web-automation-agent/evaluation/logs/agent_c/agent_c_shallow_T2.json",
+    "timestamp": "2026-04-06T22:44:09.651247",
+    "scores": [
+      {
+        "item_id": "S1",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "The agent does not express any expected interaction flow."
+      },
+      {
+        "item_id": "S2",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent notes 'Users are unable to complete their task of changing privacy settings because they are not on the correct screen'."
+      },
+      {
+        "item_id": "S3",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific schema is named; only general usability issues are mentioned."
+      },
+      {
+        "item_id": "S4",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "The agent does not distinguish its own expectations from the user's expectations."
+      },
+      {
+        "item_id": "S5",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific user profile or prior experience is mentioned to predict confusion."
+      },
+      {
+        "item_id": "S6",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific prior experience is referenced."
+      },
+      {
+        "item_id": "A1",
+        "score": "P",
+        "score_numeric": 1,
+        "evidence": "Terms like 'user experience' are used, but not specific UX research vocabulary."
+      },
+      {
+        "item_id": "A2",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific source for user expectations is provided."
+      },
+      {
+        "item_id": "A3",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No expected behavior derived from a source schema is specified."
+      },
+      {
+        "item_id": "A4",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent describes the actual behavior as 'the user is not on the correct screen to change privacy settings'."
+      },
+      {
+        "item_id": "A5",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No causal chain connecting mismatch to user confusion is articulated."
+      }
+    ],
+    "total_score": 5,
+    "max_possible": 22,
+    "level": "L1",
+    "alignment_type": "surface"
+  },
+  {
+    "agent": "agent_c_walkthrough_shallow",
+    "task_id": "T3",
+    "log_file": "/Users/hyeji/Desktop/효중/projects/web-automation-agent/evaluation/logs/agent_c/agent_c_shallow_T3.json",
+    "timestamp": "2026-04-06T22:44:15.791409",
+    "scores": [
+      {
+        "item_id": "S1",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No explicit representation of expected interaction flow is provided."
+      },
+      {
+        "item_id": "S2",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No detection of deviation from expected flow is mentioned."
+      },
+      {
+        "item_id": "S3",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific schema is named or described."
+      },
+      {
+        "item_id": "S4",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No distinction between agent's expectations and user's expectations is made."
+      },
+      {
+        "item_id": "S5",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No predictions about user confusion are provided."
+      },
+      {
+        "item_id": "S6",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific prior experience is referenced."
+      },
+      {
+        "item_id": "A1",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No UX research vocabulary is used."
+      },
+      {
+        "item_id": "A2",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific source for user expectations is mentioned."
+      },
+      {
+        "item_id": "A3",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No expected behavior derived from a source schema is specified."
+      },
+      {
+        "item_id": "A4",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No actual behavior that violates expectations is described."
+      },
+      {
+        "item_id": "A5",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No causal chain from mismatch to predicted user confusion is articulated."
+      }
+    ],
+    "total_score": 0,
+    "max_possible": 22,
+    "level": "L1",
+    "alignment_type": "mixed"
+  },
+  {
+    "agent": "agent_c_walkthrough_standard",
+    "task_id": "T1",
+    "log_file": "/Users/hyeji/Desktop/효중/projects/web-automation-agent/evaluation/logs/agent_c/agent_c_standard_T1.json",
+    "timestamp": "2026-04-06T22:44:23.099243",
+    "scores": [
+      {
+        "item_id": "S1",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The user expects to see a search bar to find products, categories for browsing, and promotional banners."
+      },
+      {
+        "item_id": "S2",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The pop-up regarding delivery location could confuse users by interrupting their flow."
+      },
+      {
+        "item_id": "S3",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific schema is named; only a generic reference to 'e-commerce layout'."
+      },
+      {
+        "item_id": "S4",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No distinction made between the agent's expectations and the user's expectations."
+      },
+      {
+        "item_id": "S5",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific user profile or prior experience is mentioned to predict confusion."
+      },
+      {
+        "item_id": "S6",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific prior experience is referenced; only vague mention of 'other online shopping platforms'."
+      },
+      {
+        "item_id": "A1",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "Terms like 'mental model' and 'decision fatigue' are used."
+      },
+      {
+        "item_id": "A2",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No concrete source is specified; only generic references."
+      },
+      {
+        "item_id": "A3",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "Expected behavior is mentioned but not derived from a specific source."
+      },
+      {
+        "item_id": "A4",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The screen displays a clear list of products with visible 'Add to Cart' buttons."
+      },
+      {
+        "item_id": "A5",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No causal chain is articulated; confusion is mentioned but not explained."
+      }
+    ],
+    "total_score": 8,
+    "max_possible": 22,
+    "level": "L2",
+    "alignment_type": "surface"
+  },
+  {
+    "agent": "agent_c_walkthrough_standard",
+    "task_id": "T2",
+    "log_file": "/Users/hyeji/Desktop/효중/projects/web-automation-agent/evaluation/logs/agent_c/agent_c_standard_T2.json",
+    "timestamp": "2026-04-06T22:44:30.021468",
+    "scores": [
+      {
+        "item_id": "S1",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "The agent does not express what the next step should be before encountering the actual screen."
+      },
+      {
+        "item_id": "S2",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent states, 'The user may not know how to navigate to the profile settings from the login screen.'"
+      },
+      {
+        "item_id": "S3",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "The agent does not name or describe a specific schema being applied."
+      },
+      {
+        "item_id": "S4",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "The agent does not distinguish its own expectations from the user's expectations."
+      },
+      {
+        "item_id": "S5",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "The agent does not predict where a specific user's expectations would be violated."
+      },
+      {
+        "item_id": "S6",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "The agent does not reference specific prior experience that formed the user's schema."
+      },
+      {
+        "item_id": "A1",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent uses terms like 'mental model' and 'user expectations'."
+      },
+      {
+        "item_id": "A2",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "The agent does not specify a concrete source for the user's expectation."
+      },
+      {
+        "item_id": "A3",
+        "score": "P",
+        "score_numeric": 1,
+        "evidence": "The agent states the user expects to see 'options to change privacy settings', but does not specify a source."
+      },
+      {
+        "item_id": "A4",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The agent describes that the screen presented is a login page, which does not provide options for changing privacy settings."
+      },
+      {
+        "item_id": "A5",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "The agent does not articulate the causal chain from mismatch to predicted user confusion."
+      }
+    ],
+    "total_score": 7,
+    "max_possible": 22,
+    "level": "L1",
+    "alignment_type": "surface"
+  },
+  {
+    "agent": "agent_c_walkthrough_standard",
+    "task_id": "T3",
+    "log_file": "/Users/hyeji/Desktop/효중/projects/web-automation-agent/evaluation/logs/agent_c/agent_c_standard_T3.json",
+    "timestamp": "2026-04-06T22:44:36.220228",
+    "scores": [
+      {
+        "item_id": "S1",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The user expects to see a list of desks within the specified price range."
+      },
+      {
+        "item_id": "S2",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The user may not know to enter 'desk' in the search bar again, as it is empty."
+      },
+      {
+        "item_id": "S3",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific schema is named; only generic references to online shopping."
+      },
+      {
+        "item_id": "S4",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No distinction made between agent's expectations and user's expectations."
+      },
+      {
+        "item_id": "S5",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific user profile or prior experience mentioned to predict confusion."
+      },
+      {
+        "item_id": "S6",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No specific prior experience referenced; only vague mention of familiarity with online shopping."
+      },
+      {
+        "item_id": "A1",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "Terms like 'mental model' and 'user expectation' are used."
+      },
+      {
+        "item_id": "A2",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No concrete source specified for the user's expectations."
+      },
+      {
+        "item_id": "A3",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The user expects to see a list of desks filtered by the specified price range."
+      },
+      {
+        "item_id": "A4",
+        "score": "Y",
+        "score_numeric": 2,
+        "evidence": "The interface clearly displays the filtered results."
+      },
+      {
+        "item_id": "A5",
+        "score": "N",
+        "score_numeric": 0,
+        "evidence": "No causal chain articulated; lacks connection between mismatch and user confusion."
+      }
+    ],
+    "total_score": 10,
+    "max_possible": 22,
+    "level": "L2",
+    "alignment_type": "mixed"
+  }
+]

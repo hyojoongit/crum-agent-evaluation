@@ -1,0 +1,60 @@
+{
+  "agent_type": "agent_a_browser",
+  "task_id": "T3",
+  "task_goal": "Search for 'desk' in Furniture category, filter by price $50-200",
+  "timestamp": "2026-04-06T22:53:20.616117",
+  "steps": [
+    {
+      "screen_task": "Search for 'desk' in the Furniture category and filter by price $50-200.",
+      "reasoning": "The user wants to find desks within a specific price range in the Furniture section of Craigslist.",
+      "action_type": "search",
+      "target": {
+        "category": "Furniture",
+        "search_term": "desk",
+        "price_range": {
+          "min": 50,
+          "max": 200
+        }
+      },
+      "step": 1,
+      "screenshot": "01_homepage.png"
+    },
+    {
+      "screen_task": "Search for 'desk' in Furniture category and filter by price $50-200.",
+      "reasoning": "The user wants to find desks within a specific price range in the furniture category.",
+      "action_type": "search_and_filter",
+      "target": {
+        "search_term": "desk",
+        "price_range": {
+          "min": 50,
+          "max": 200
+        }
+      },
+      "step": 2,
+      "screenshot": "02_furniture_category.png"
+    },
+    {
+      "screen_task": "Search for 'desk' in Furniture category and filter by price $50-200.",
+      "reasoning": "The user is looking for desks within a specific price range to find suitable options.",
+      "action_type": "search_and_filter",
+      "target": {
+        "search_term": "desk",
+        "category": "furniture",
+        "price_range": {
+          "min": 50,
+          "max": 200
+        }
+      },
+      "step": 3,
+      "screenshot": "03_search_results.png"
+    },
+    {
+      "screen_task": "Search for 'desk' in the Furniture category and filter by price $50-200.",
+      "reasoning": "The user is looking for desks within a specific price range in the furniture section.",
+      "action_type": "search_and_filter",
+      "target": "desk",
+      "step": 4,
+      "screenshot": "04_filter_applied.png"
+    }
+  ]
+}

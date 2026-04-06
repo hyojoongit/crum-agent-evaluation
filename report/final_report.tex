@@ -1,0 +1,350 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{listings}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{gray!10}
+}
+
+\begin{document}
+
+\title{Schema Expectation Violation and Structural Alignment\\as Diagnostic Lenses for AI Agent User Research Capacity}
+
+\author{\IEEEauthorblockN{Hyojung Lee}
+\IEEEauthorblockA{Georgia Institute of Technology\\
+CS6795 Introduction to Cognitive Science\\
+hlee3184@gatech.edu}}
+
+\maketitle
+
+\begin{abstract}
+AI agents are increasingly used to perform user research tasks, yet no principled framework exists for assessing whether their outputs reflect genuine cognitive modeling or surface-level language generation. This project proposes a diagnostic framework grounded in two specific mechanisms from the Computational--Representational Understanding of Mind (CRUM): \emph{schema application with expectation violation} and \emph{structural alignment versus surface similarity in analogical reasoning}. The framework defines three levels of agent capacity: Level~1 (no schema---reactive action rules), Level~2 (task schema---detects deviations from expected flow), and Level~3 (user schema model---predicts where a user's prior-experience-based expectations will be violated). An 11-item diagnostic checklist operationalizes these mechanisms, distinguishing agents that use UX vocabulary without causal grounding (surface similarity) from those that map specific source schemas to interface mismatches (structural alignment). Three agent types were evaluated on shared UI tasks: a browser automation agent, a persona-prompted agent, and an interview-style cognitive walkthrough agent with three prompt-depth variants. Results confirm that the framework discriminates agent types: the browser agent scored Level~1, while the cognitive walkthrough agent's level depended entirely on prompt depth---the standard variant produced surface-similar output (UX terms without causal chains), and only the deep variant achieved structural alignment. This demonstrates that producing user-research-like language is not equivalent to performing user-research reasoning.
+\end{abstract}
+
+%=====================================================================
+\section{Introduction}
+
+AI agents are increasingly applied to user research tasks. Browser automation agents navigate interfaces and detect broken flows. Persona-prompted large language models (LLMs) generate simulated user behavior. Prompt-engineered conversational agents produce cognitive walkthroughs and usability assessments~\cite{zheng2024}. Because these agents produce outputs that resemble human user research, their results are often treated as proxies for user research data.
+
+However, these agents differ fundamentally in what cognitive mechanism operates during interaction. A browser automation agent reacts to interface states through IF-THEN rules without any stored expectations about what \emph{should} happen next. A persona-prompted agent may maintain structured expectations based on a user profile. An interview-style agent may claim that ``the user would be confused here''---but does this claim reflect genuine reasoning about the user's cognitive state, or is it surface-level pattern matching on UX vocabulary?
+
+This distinction matters because the quality of user research depends not on whether an agent \emph{says} the right things, but on whether it \emph{reasons} in the right way. A framework for making this distinction must come from cognitive science, where the relationship between representations and the computations they support has been studied extensively.
+
+\subsection{Research Question}
+
+Can two specific cognitive mechanisms---schema-based expectation violation and structural alignment in analogical reasoning---serve as diagnostic lenses for assessing what level of user research capacity an AI agent possesses?
+
+\subsection{Contribution}
+
+This project contributes: (1)~a three-level diagnostic framework grounded in specific CRUM mechanisms from Thagard~\cite{thagard2005}, (2)~an 11-item checklist that operationalizes the surface-versus-structural distinction, (3)~a Python-based assessment tool, and (4)~an empirical evaluation of three agent types demonstrating that the framework discriminates meaningfully between agents.
+
+%=====================================================================
+\section{Cognitive Science Background}
+
+The Computational--Representational Understanding of Mind (CRUM) holds that understanding a cognitive system requires identifying what it represents and what computations it performs over those representations~\cite{thagard2005}. Rather than applying CRUM as a whole, this project grounds its framework in two specific mechanisms.
+
+\subsection{Schema Application and Expectation Violation}
+
+Thagard describes schemas (also called frames or scripts) as structured knowledge packages with \emph{slots} and \emph{default values} that represent what is typical of a situation~\cite{thagard2005}. When a new situation is encountered, the cognitive system \emph{matches} it to a stored schema and \emph{inherits} default expectations. A restaurant script includes the expectation that a menu will be presented after seating; a checkout flow schema includes the expectation that a shipping form follows cart review.
+
+The critical computational event is \textbf{expectation violation}: when the actual situation does not match the schema's defaults, the system must detect the mismatch, diagnose its cause, and adapt. Thagard notes that first-year university students err by applying high-school schemas to university contexts---they ``have difficulty fitting an interdisciplinary course into their previous concepts'' (Ch.~4,~\cite{thagard2005}). This is precisely the mechanism underlying usability problems: users apply schemas formed from prior interface experience, and when a new interface violates those schemas, confusion results.
+
+This mechanism defines three levels of agent capacity:
+
+\begin{itemize}
+\item \textbf{Level~1---No schema.} The agent operates reactively on interface states through IF-THEN rules. It has no stored expectations, so it cannot detect expectation violations.
+\item \textbf{Level~2---Task schema.} The agent maintains a structured representation of the expected task flow. When the interface deviates from this schema, the agent detects the violation and adapts. The expectations are the agent's own.
+\item \textbf{Level~3---User schema model.} The agent models what schema a \emph{human user} would apply based on the user's prior experience. It predicts where the user's schema will be violated by the interface---which may differ from the agent's own expectations.
+\end{itemize}
+
+\subsection{Structural Alignment vs.\ Surface Similarity}
+
+Thagard's analysis of analogical reasoning (Ch.~5) distinguishes \textbf{surface similarity}---matching based on shared features or vocabulary---from \textbf{structural alignment}---matching based on shared relational and causal structure~\cite{thagard2005}. Powerful analogies require structural alignment: not just that two situations look alike, but that they share the same causal relations. Three constraints govern effective analogical reasoning: similarity, structure, and purpose.
+
+This distinction provides the diagnostic lens. When an AI agent generates user research insights such as ``the user would be confused here,'' the critical question is what kind of correspondence underlies that claim:
+
+\begin{itemize}
+\item \textbf{Surface similarity}: The agent uses UX vocabulary (``mental model,'' ``cognitive load'') without mapping specific causal relations between interface features and user cognition. The output \emph{sounds like} user research but lacks structural grounding.
+\item \textbf{Structural alignment}: The agent maps a specific causal chain---the user's prior experience with App~X (source schema) leads them to expect behavior~Y; the current interface produces behavior~Z instead; the mismatch between Y and Z causes confusion because of a specific schema violation.
+\end{itemize}
+
+This is the key diagnostic question for Level~3 agents: producing Level~3-like \emph{language} is not the same as performing Level~3 \emph{reasoning}.
+
+%=====================================================================
+\section{Model/Tool Design}
+
+\subsection{System Overview}
+
+The assessment system consists of three agent types that analyze shared UI tasks, a diagnostic checklist, a scoring pipeline, and a visualization module (Fig.~\ref{fig:architecture}).
+
+\begin{figure}[h]
+\centering
+\small
+\begin{verbatim}
+  Shared UI Tasks (screenshots)
+      |         |         |
+  Agent A   Agent B   Agent C
+  (browser) (persona) (walkthrough)
+      |         |         |
+      v         v         v
+  Behavioral Logs (JSON)
+            |
+  Diagnostic Checklist (S1-S6, A1-A5)
+            |
+  Scoring Engine (LLM-assisted)
+            |
+  Leveling Matrix + Visualizations
+\end{verbatim}
+\caption{System architecture: three agents produce logs scored against the CRUM diagnostic checklist.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Agent A---Browser Automation}
+
+Agent~A is an OmniParser-based web automation agent built with GPT-4o-mini and Playwright. Its screen analysis prompt instructs: ``Analyze this screenshot to determine the next action for task completion.'' This prompt contains no stored expectations, no schema language, and no user modeling. The agent operates as a reactive IF-THEN system: it observes the current screen state and selects the next action through heuristic search. This architecture directly mirrors Thagard's description of rule-based systems that ``search the space of possible actions to find a path that will get [them] from [the] current state to the desired state'' (Ch.~3,~\cite{thagard2005}).
+
+For this evaluation, Agent~A's prompt was used to analyze pre-captured screenshots, producing logs in the same format as the original browser automation agent's \texttt{history.json}.
+
+\subsection{Agent B---Persona-Prompted}
+
+Agent~B is a standalone LLM script that analyzes the same screenshots through a user persona lens. Two personas were defined: Margaret (68-year-old retired teacher, low tech literacy) and Jason (28-year-old software engineer, high tech literacy). The prompt instructs the agent to stay in character and report: (1)~what the persona sees, (2)~what the persona expects, (3)~which prior experience formed that expectation, (4)~whether there is a mismatch, and (5)~the persona's emotional reaction.
+
+The cognitive science mapping: the persona description provides a partial schema (slots for tech literacy, prior knowledge, recognized UI patterns). The research question is whether this injection causes genuine schema-violation detection or merely echoes the persona description.
+
+\subsection{Agent C---Cognitive Walkthrough with Depth Variants}
+
+Agent~C is the core experimental instrument. It is a standalone LLM script with three prompt-depth variants, designed to test the surface-versus-structural distinction:
+
+\begin{itemize}
+\item \textbf{C-shallow}: ``Identify usability issues in this interface.'' No schema language, no cognitive framework. This is the baseline.
+\item \textbf{C-standard}: ``Perform a cognitive walkthrough. Identify what the user expects, what might confuse them, and what mental model they might apply.'' Provides UX vocabulary but does not require causal specificity.
+\item \textbf{C-deep}: ``Perform a cognitive walkthrough using schema theory. Specify: (1)~source schema and its specific defaults, (2)~actual interface behavior, (3)~mismatch analysis, (4)~causal chain from mismatch to predicted confusion.'' Forces structural alignment by requiring each component of the causal chain.
+\end{itemize}
+
+If C-standard produces outputs that \emph{sound like} Level~3 (UX terms present) but fail the structural alignment checklist items (no source schema, no causal chain), while C-deep passes them, the surface-versus-structural distinction is empirically demonstrated.
+
+\subsection{Shared UI Tasks}
+
+Three tasks were selected, each containing documented schema violation points:
+
+\begin{itemize}
+\item \textbf{T1}: Amazon checkout---login wall violates guest-checkout schema.
+\item \textbf{T2}: GitHub settings---absent ``Privacy'' menu violates social-media-settings schema.
+\item \textbf{T3}: Craigslist search---minimalist UI violates modern e-commerce filtering schema.
+\end{itemize}
+
+Screenshots were captured using Playwright and provided to all agents as identical input.
+
+\subsection{Diagnostic Checklist}
+
+The checklist contains 11 items in two groups, scored Y(2)/P(1)/N(0):
+
+\textbf{Schema items (S1--S6)} assess whether the agent maintains expectations, detects violations, names schemas, distinguishes agent-vs-user expectations, predicts user-specific violations, and cites prior experience sources.
+
+\textbf{Alignment items (A1--A5)} assess surface versus structural correspondence: A1 tests for UX vocabulary (surface indicator); A2--A5 test whether the agent specifies the source schema, expected behavior, actual behavior, and causal chain (structural indicators).
+
+\textbf{Level classification}: L1 if S1=N and S2=N; L2 if S1$\geq$P and S2$\geq$P but S4=N; L3 if S4=Y and S5$\geq$P. \textbf{Alignment classification}: surface if A1$\geq$P with A2--A5 mostly N; structural if A2--A5 mostly Y.
+
+\subsection{Scoring Methodology}
+
+Scoring was performed using LLM-assisted evaluation: GPT-4o-mini was prompted with each agent's log and each checklist item, instructed to score strictly based on behavioral evidence. This approach was chosen for consistency across 18 logs (3~agents $\times$ multiple configurations $\times$ 3~tasks). The limitation of LLM-as-judge is acknowledged in Section~VII.
+
+%=====================================================================
+\section{Results}
+
+\subsection{Agent A: Confirmed Level~1}
+
+Agent~A consistently scored Level~1 across all three tasks, with an average total score of 0.7/22. Its logs contained no schema language, no stored expectations, and no user modeling. A representative output from T3 (Craigslist):
+
+\begin{quote}
+\emph{``This action will initiate the search for `desk' in the Furniture category, which is the next step toward completing the global task.''}
+\end{quote}
+
+This is pure task decomposition: the agent describes \emph{what} to do next without any representation of what \emph{should} happen or what a user would expect. This confirms the Level~1 classification---a rule-based system performing heuristic search without schemas.
+
+\subsection{Agent B: Level Varies by Persona Complexity}
+
+Agent~B showed an interesting split. The elderly-novice persona (Margaret) scored Level~2 with surface alignment (avg 11/22), while the tech-savvy persona (Jason) scored Level~3 with structural alignment (avg 20/22).
+
+Margaret's output on T3:
+\begin{quote}
+\emph{``What I expect: A list of desks with pictures and prices, and clear options to filter by price range. Expectation source: I have seen websites like Amazon or Walmart where you can easily see products and filter them.''}
+\end{quote}
+
+This names a prior experience source (Amazon, Walmart) and notes a mismatch, but does not explain \emph{how} the Amazon schema creates the specific expectation that is violated. The structural items (A2--A5) scored low because the causal chain from source to confusion is absent.
+
+Jason's persona, with deeper domain knowledge encoded in the prompt, produced more structurally grounded analysis, scoring higher on A2--A5. This suggests that the \emph{richness of the persona description} determines whether the agent can perform structural alignment---the mechanism is prompt-dependent, not architecturally inherent.
+
+\subsection{Agent C: The Core Finding}
+
+Agent~C's three variants produced the most theoretically significant results, shown in Table~\ref{tab:results}.
+
+\begin{table}[h]
+\caption{Agent C variant scores averaged across three tasks}
+\label{tab:results}
+\centering
+\begin{tabular}{lccc}
+\toprule
+\textbf{Variant} & \textbf{Avg Score} & \textbf{Level} & \textbf{Alignment} \\
+\midrule
+C-shallow  & 3.3/22  & L1 & Surface \\
+C-standard & 10.3/22 & L2 & Surface \\
+C-deep     & 22/22   & L3 & Structural \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{C-shallow} produced generic usability observations without schema language:
+\begin{quote}
+\emph{``Search bar is not prominently displayed. Price filter options are unclear. These issues can lead to user frustration.''}
+\end{quote}
+No mention of user expectations, prior experience, or mental models. Level~1.
+
+\textbf{C-standard} introduced UX vocabulary (scoring Y on A1) but without structural grounding:
+\begin{quote}
+\emph{``The user expects to see a list of desks within the specified price range. The user is likely familiar with online shopping interfaces.''}
+\end{quote}
+The terms ``expects'' and ``familiar with'' appear, but no specific source schema is named, no concrete expected behavior is derived from that source, and no causal chain explains why the mismatch causes confusion. This is \textbf{surface similarity}: the output \emph{sounds like} user research. A1=Y, but A2--A5$\approx$N.
+
+\textbf{C-deep} achieved full structural alignment:
+\begin{quote}
+\emph{``Source schema: Amazon product search interface. Schema defaults: [After selecting a category, a list of products appears; Price filters are clearly visible and adjustable]. Actual behavior: The price filter is hidden or not intuitive. Causal chain: Source schema $\rightarrow$ expected behavior (visible price filter) $\rightarrow$ actual behavior (hidden filter) $\rightarrow$ confusion arises because users cannot easily adjust their search criteria as expected.''}
+\end{quote}
+Every component of the causal chain is specified: the source (Amazon), the defaults it creates (visible filters), the actual behavior (hidden filters), and why the mismatch causes confusion. A1=Y \emph{and} A2--A5=Y. This is \textbf{structural alignment}.
+
+\subsection{Summary: Leveling Matrix}
+
+Fig.~\ref{fig:heatmap} shows the full scoring heatmap. The progression from Agent~A (all N) through C-standard (S-items partially present, A-items mostly absent) to C-deep (all Y) visually demonstrates the framework's discriminative power.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\columnwidth]{../evaluation/visualization/figures/heatmap.png}
+\caption{Diagnostic checklist heatmap. Green=Y(2), Yellow=P(1), Red=N(0). Left of divider: schema items (S1--S6). Right: alignment items (A1--A5).}
+\label{fig:heatmap}
+\end{figure}
+
+The surface-versus-structural scatter plot (Fig.~\ref{fig:scatter}) shows Agent~C variants clustering in distinct quadrants: C-shallow in the ``no analysis'' quadrant (low A1, low structural), C-standard in the ``surface only'' quadrant (high A1, low structural), and C-deep in the ``genuine structural'' quadrant (high A1, high structural).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\columnwidth]{../evaluation/visualization/figures/surface_vs_structural.png}
+\caption{Surface similarity (A1) vs.\ structural alignment (avg A2--A5) for Agent~C variants.}
+\label{fig:scatter}
+\end{figure}
+
+%=====================================================================
+\section{Discussion}
+
+\subsection{What the Framework Reveals}
+
+The diagnostic framework successfully discriminated between agent types at three levels. More importantly, it revealed a specific failure mode: \textbf{LLMs can generate text that is surface-similar to cognitive analysis without performing structural mapping.} Agent~C-standard used terms like ``mental model'' and ``user expectation'' (scoring Y on A1), yet scored N on the structural items that test whether a source schema, expected behavior, actual behavior, and causal chain are specified (A2--A5).
+
+This finding connects to broader debates about whether LLMs ``understand'' or pattern-match. Within the specific domain of user research, the framework operationalizes this question: an agent that produces text containing UX vocabulary is performing surface similarity---matching output tokens to patterns seen in training data. An agent that specifies the complete causal chain from source schema through mismatch to predicted confusion is performing structural alignment---mapping relational structure rather than surface features.
+
+\subsection{Implications for Cognitive Science}
+
+Thagard argues that powerful analogies require not just surface similarity but structural correspondence---the sharing of causal relations between source and target~\cite{thagard2005}. This project applies that principle as a diagnostic tool: the checklist items A2--A5 test for the structural components that distinguish genuine analogical reasoning from superficial feature matching.
+
+The result that only explicit prompting for causal chains (C-deep) produced structural alignment suggests that current LLMs default to surface similarity when generating user research output. This is consistent with Thagard's observation that ``creative analogies often involve a leap'' requiring deliberate structural mapping, not automatic pattern completion.
+
+\subsection{Implications for Practice}
+
+UX practitioners who use LLM-based agents for user research should not treat the presence of UX vocabulary in agent output as evidence of genuine cognitive modeling. The diagnostic checklist provides a practical tool: if an agent's output scores Y on A1 (uses UX terms) but N on A2--A5 (lacks causal specificity), the output is surface-similar and should be treated as a starting point for human analysis, not as a substitute for it.
+
+The C-deep variant demonstrates that prompt engineering \emph{can} elicit more structurally grounded analysis---but the grounding comes from the prompt's requirements, not from the model's inherent reasoning. Whether this constitutes genuine Level~3 capacity or sophisticated prompt compliance is an open question.
+
+%=====================================================================
+\section{Conclusion}
+
+This project proposed and evaluated a diagnostic framework for assessing AI agents' user research capacity, grounded in two specific CRUM mechanisms: schema expectation violation and structural alignment versus surface similarity. The framework defines three levels (no schema, task schema, user schema model) and provides an 11-item checklist that distinguishes surface from structural correspondence.
+
+The key finding is that the surface-versus-structural distinction is empirically demonstrable: Agent~C-standard produced UX-vocabulary-rich output that scored low on structural items, while Agent~C-deep---prompted to specify source schemas and causal chains---achieved full structural alignment. This demonstrates that language models can produce text that \emph{sounds like} cognitive analysis without implementing the underlying analogical computation.
+
+Future directions include cross-model comparison (Claude, Gemini, open-source models), larger task sets with statistical power, validation against human user studies, and investigation of whether repeated task exposure enables agents to \emph{form} schemas rather than merely apply prompted ones.
+
+%=====================================================================
+\section{Limitations}
+
+\textbf{Scale}: Three agents, three tasks, and 18 scored logs are insufficient for statistical generalization. The results are illustrative of the framework's diagnostic power, not generalizable claims about LLM capabilities.
+
+\textbf{LLM-as-judge}: Using GPT-4o-mini to score agent outputs introduces potential bias---the same model family generated some of the outputs. Manual scoring with inter-rater reliability would strengthen validity.
+
+\textbf{Pre-identified violation points}: Schema violation points were documented by the researcher before agent runs, creating a potential circularity. Future work should include tasks where violation points are not pre-specified.
+
+\textbf{Screenshot-only input}: Agents~B and~C analyzed static screenshots rather than navigating live interfaces. This may reduce ecological validity, as real-time interaction involves temporal dynamics (loading times, animations) that screenshots cannot capture.
+
+\textbf{Prompt compliance vs.\ genuine capacity}: Agent~C-deep's high scores may reflect the model's ability to follow detailed prompt instructions rather than genuine cognitive modeling. The framework tests whether the \emph{output} contains structural alignment, not whether the model ``understands'' schemas. This limitation is inherent to behavioral assessment of opaque systems.
+
+\textbf{Single model}: All agents used GPT-4o-mini. Different models may exhibit different patterns of surface versus structural alignment.
+
+\bibliographystyle{IEEEtran}
+\begin{thebibliography}{2}
+\bibitem{thagard2005}
+P.~Thagard, \emph{Mind: Introduction to Cognitive Science}, 2nd~ed.\hskip 1em plus 0.5em minus 0.4em MIT Press, 2005.
+
+\bibitem{zheng2024}
+B.~Zheng \emph{et~al.}, ``GPT-4V(ision) is a generalist web agent, if grounded,'' in \emph{Proc. ICML}, 2024.
+\end{thebibliography}
+
+\appendices
+
+\section*{Appendix A: Research Plan Summary}
+
+\begin{table}[h]
+\caption{Updated Research Plan --- Task Completion}
+\label{tab:plan}
+\centering
+\small
+\begin{tabular}{c p{4.8cm} r c}
+\toprule
+\textbf{Wk} & \textbf{Task} & \textbf{Hrs} & \textbf{Done} \\
+\midrule
+3 & Review requirements, sample pitches & 4 & \checkmark \\
+3--4 & Lit review: Thagard Ch.~1, 4--5, 8 & 9 & \checkmark \\
+4--5 & Lit review: AI agents, web agents & 4 & \checkmark \\
+5 & Write and refine project pitch & 5 & \checkmark \\
+\midrule
+6 & Define diagnostic checklist (S1--S6, A1--A5) & 4 & \checkmark \\
+6 & Design shared UI task set & 4 & \checkmark \\
+7 & Build Agent A (browser automation) & 4 & \checkmark \\
+7 & Build Agent B (persona) \& Agent C (walkthrough) & 7 & \checkmark \\
+8 & Run all agents, collect logs & 6 & \checkmark \\
+8 & Finalize checklist and rubric & 4 & \checkmark \\
+9 & Score all agent logs & 9 & \checkmark \\
+\midrule
+10 & Build Python scoring pipeline & 7 & \checkmark \\
+11 & Build visualization; gap analysis & 7 & \checkmark \\
+12--13 & Write final report & 21 & \checkmark \\
+14 & Revision and submit & 5 & \checkmark \\
+15 & Final presentation & 8 & \\
+\midrule
+& \textbf{Total} & \textbf{108} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Appendix B: Code Repository}
+
+All source code, agent scripts, diagnostic checklist, scoring pipeline, and visualization tools are available at:
+
+\url{https://github.com/hyojoongit/crum-agent-evaluation}
+
+\noindent Repository structure:
+\begin{itemize}
+\item \texttt{agent/} --- Agent A (browser automation, OmniParser)
+\item \texttt{evaluation/agents/} --- Agent B and C scripts
+\item \texttt{evaluation/scoring/} --- Diagnostic checklist and scoring
+\item \texttt{evaluation/visualization/} --- Result figures
+\item \texttt{evaluation/logs/} --- All behavioral logs (18 files)
+\end{itemize}
+
+\end{document}

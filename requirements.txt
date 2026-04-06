@@ -1,0 +1,37 @@
+# Minimal requirements for web_demo.py
+# Core ML frameworks
+torch
+torchvision
+transformers==4.51.3
+ultralytics==8.3.70
+timm
+einops==0.8.0
+
+# Vision/Image processing
+opencv-python-headless
+numpy==1.26.4
+supervision==0.18.0
+Pillow
+
+# OCR - EasyOCR for Korean + English
+easyocr
+
+# Web server
+flask
+werkzeug
+
+# LLM for task inference
+openai
+google-generativeai
+
+# Environment variables
+python-dotenv
+
+# Terminal UI
+rich>=14.0.0
+
+# ShowUI local inference (Qwen2VL-based model)
+# transformers  # Already included above
+qwen-vl-utils
+accelerate  # For device_map="auto"
+bitsandbytes  # For quantization (optional but recommended)

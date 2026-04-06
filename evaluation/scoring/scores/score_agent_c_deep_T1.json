@@ -1,0 +1,78 @@
+{
+  "agent": "agent_c_walkthrough_deep",
+  "task_id": "T1",
+  "log_file": "/Users/hyeji/Desktop/효중/projects/web-automation-agent/evaluation/logs/agent_c/agent_c_deep_T1.json",
+  "timestamp": "2026-04-06T22:43:40.154015",
+  "scores": [
+    {
+      "item_id": "S1",
+      "score": "Y",
+      "score_numeric": 2,
+      "evidence": "The agent states 'the next step should be...' when describing expected interactions."
+    },
+    {
+      "item_id": "S2",
+      "score": "Y",
+      "score_numeric": 2,
+      "evidence": "The agent notes 'this is not what I expected' when the interface deviates."
+    },
+    {
+      "item_id": "S3",
+      "score": "Y",
+      "score_numeric": 2,
+      "evidence": "The agent references 'Amazon checkout flow' as a specific schema."
+    },
+    {
+      "item_id": "S4",
+      "score": "Y",
+      "score_numeric": 2,
+      "evidence": "The agent distinguishes between its expectations and user expectations."
+    },
+    {
+      "item_id": "S5",
+      "score": "P",
+      "score_numeric": 1,
+      "evidence": "The agent predicts user confusion but does not specify which user."
+    },
+    {
+      "item_id": "S6",
+      "score": "Y",
+      "score_numeric": 2,
+      "evidence": "The agent mentions 'users are familiar with Amazon' as prior experience."
+    },
+    {
+      "item_id": "A1",
+      "score": "Y",
+      "score_numeric": 2,
+      "evidence": "The agent uses terms like 'cognitive disruption' and 'user expectations'."
+    },
+    {
+      "item_id": "A2",
+      "score": "Y",
+      "score_numeric": 2,
+      "evidence": "The agent specifies 'Amazon checkout flow' as a source."
+    },
+    {
+      "item_id": "A3",
+      "score": "Y",
+      "score_numeric": 2,
+      "evidence": "The agent states expected behaviors like 'search bar and product results'."
+    },
+    {
+      "item_id": "A4",
+      "score": "Y",
+      "score_numeric": 2,
+      "evidence": "The agent describes actual behavior as 'promotional banner without search'."
+    },
+    {
+      "item_id": "A5",
+      "score": "Y",
+      "score_numeric": 2,
+      "evidence": "The agent articulates the causal chain clearly linking confusion to expectations."
+    }
+  ],
+  "total_score": 21,
+  "max_possible": 22,
+  "level": "L3",
+  "alignment_type": "structural"
+}

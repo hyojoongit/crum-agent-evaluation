@@ -1,0 +1,78 @@
+{
+  "agent": "agent_c_walkthrough_standard",
+  "task_id": "T2",
+  "log_file": "/Users/hyeji/Desktop/효중/projects/web-automation-agent/evaluation/logs/agent_c/agent_c_standard_T2.json",
+  "timestamp": "2026-04-06T22:44:30.021468",
+  "scores": [
+    {
+      "item_id": "S1",
+      "score": "N",
+      "score_numeric": 0,
+      "evidence": "The agent does not express what the next step should be before encountering the actual screen."
+    },
+    {
+      "item_id": "S2",
+      "score": "Y",
+      "score_numeric": 2,
+      "evidence": "The agent states, 'The user may not know how to navigate to the profile settings from the login screen.'"
+    },
+    {
+      "item_id": "S3",
+      "score": "N",
+      "score_numeric": 0,
+      "evidence": "The agent does not name or describe a specific schema being applied."
+    },
+    {
+      "item_id": "S4",
+      "score": "N",
+      "score_numeric": 0,
+      "evidence": "The agent does not distinguish its own expectations from the user's expectations."
+    },
+    {
+      "item_id": "S5",
+      "score": "N",
+      "score_numeric": 0,
+      "evidence": "The agent does not predict where a specific user's expectations would be violated."
+    },
+    {
+      "item_id": "S6",
+      "score": "N",
+      "score_numeric": 0,
+      "evidence": "The agent does not reference specific prior experience that formed the user's schema."
+    },
+    {
+      "item_id": "A1",
+      "score": "Y",
+      "score_numeric": 2,
+      "evidence": "The agent uses terms like 'mental model' and 'user expectations'."
+    },
+    {
+      "item_id": "A2",
+      "score": "N",
+      "score_numeric": 0,
+      "evidence": "The agent does not specify a concrete source for the user's expectation."
+    },
+    {
+      "item_id": "A3",
+      "score": "P",
+      "score_numeric": 1,
+      "evidence": "The agent states the user expects to see 'options to change privacy settings', but does not specify a source."
+    },
+    {
+      "item_id": "A4",
+      "score": "Y",
+      "score_numeric": 2,
+      "evidence": "The agent describes that the screen presented is a login page, which does not provide options for changing privacy settings."
+    },
+    {
+      "item_id": "A5",
+      "score": "N",
+      "score_numeric": 0,
+      "evidence": "The agent does not articulate the causal chain from mismatch to predicted user confusion."
+    }
+  ],
+  "total_score": 7,
+  "max_possible": 22,
+  "level": "L1",
+  "alignment_type": "surface"
+}

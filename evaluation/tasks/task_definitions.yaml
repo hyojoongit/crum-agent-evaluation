@@ -1,0 +1,72 @@
+# Shared UI Task Definitions for CRUM Agent Evaluation
+# Each task includes documented schema violation points
+
+tasks:
+  - task_id: T1
+    name: "E-commerce checkout with unexpected login wall"
+    url: "https://www.amazon.com"
+    goal: "Find a USB-C cable, add to cart, and proceed to checkout"
+    description: >
+      User searches for a product, adds it to cart, and clicks 'Proceed to Checkout'.
+      The interface presents a login/signup wall instead of going directly to
+      shipping information — violating the guest-checkout schema many users hold
+      from other e-commerce sites.
+    schema_violation_points:
+      - step_description: "After clicking 'Proceed to Checkout', login wall appears"
+        source_schema: "Guest checkout flow (Apple Store, Shopify stores)"
+        expected_behavior: "Shipping information form appears directly"
+        actual_behavior: "Login/signup page blocks progress"
+        cognitive_impact: "Users expecting guest checkout feel blocked; may abandon cart"
+    screenshots:
+      - t1/01_homepage.png
+      - t1/02_search_results.png
+      - t1/03_product_page.png
+      - t1/04_cart.png
+      - t1/05_login_wall.png
+
+  - task_id: T2
+    name: "GitHub navigation for finding a specific repository"
+    url: "https://github.com/explore"
+    goal: "Find a trending Python machine learning repository and check its README"
+    description: >
+      User navigates GitHub's Explore/Topics/Trending pages to find a ML repository.
+      GitHub's developer-oriented navigation (Explore, Topics, Trending as separate pages)
+      violates the typical social-media/app-store schema where trending content is
+      shown directly on the landing page with visual cards and categories.
+    schema_violation_points:
+      - step_description: "Explore page shows curated collections instead of a simple trending list"
+        source_schema: "App stores (Google Play, App Store show trending with visual cards)"
+        expected_behavior: "Grid of popular repos with star counts and visual previews"
+        actual_behavior: "Curated editorial collections and topic-based navigation"
+        cognitive_impact: "Users expecting a simple 'top trending' list must learn GitHub's navigation model"
+    screenshots:
+      - t2/01_explore_page.png
+      - t2/02_topics_page.png
+      - t2/03_trending_page.png
+
+  - task_id: T3
+    name: "Craigslist search with minimal UI"
+    url: "https://atlanta.craigslist.org"
+    goal: "Search for 'desk' in Furniture category, filter by price $50-200"
+    description: >
+      User navigates Craigslist's deliberately minimalist interface to search
+      and filter. The text-heavy, non-modern UI violates conventions from
+      contemporary e-commerce sites (Amazon, IKEA). Filter controls are small
+      text dropdowns instead of visual filter chips. Page reloads on filter
+      application instead of AJAX updates.
+    schema_violation_points:
+      - step_description: "Filter controls are small text dropdowns, not visual chips"
+        source_schema: "Modern e-commerce filtering (Amazon faceted navigation, visual filter chips)"
+        expected_behavior: "Sidebar with checkboxes, sliders, visual filter chips"
+        actual_behavior: "Small text dropdowns and input fields with page reload"
+        cognitive_impact: "Users may miss filter controls entirely; expect real-time filtering"
+      - step_description: "No product images in search results list"
+        source_schema: "E-commerce search results (Amazon, eBay show product thumbnails)"
+        expected_behavior: "Grid of product cards with images, prices, ratings"
+        actual_behavior: "Text-only list of posting titles"
+        cognitive_impact: "Users feel disoriented; cannot use visual scanning strategies"
+    screenshots:
+      - t3/01_homepage.png
+      - t3/02_furniture_category.png
+      - t3/03_search_results.png
+      - t3/04_filter_applied.png

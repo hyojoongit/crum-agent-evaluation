@@ -1,0 +1,51 @@
+# OmniParser Web Agent Configuration
+
+# API Configuration
+api:
+  openai_key: ${OPENAI_API_KEY}
+  model: gpt-4o-mini
+  max_retries: 3
+  retry_delay: 1.0
+  throttle_delay: 0.8  # Pre-emptive delay between API calls to avoid rate limits
+
+# OmniParser Configuration
+omniparser:
+  model_path: weights/icon_detect/model.pt
+  caption_model_path: weights/icon_caption_florence
+  box_threshold: 0.03
+  iou_threshold: 0.7
+  batch_size: 16  # Icons per batch (increased to reduce API calls)
+
+# Browser Configuration
+browser:
+  browser_type: chromium  # chromium, firefox, or webkit
+  headless: false
+  viewport_width: 1280
+  viewport_height: 720
+  timeout: 30000  # 30 seconds
+
+  # Chrome Profile - Using your actual Chrome profile with saved credentials
+  user_data_dir: /Users/hyojunglee/Library/Application Support/Google/Chrome
+
+  # Anti-Detection Settings (helps avoid reCAPTCHA and bot detection)
+  stealth_mode: true  # Enable stealth settings to appear more human-like
+
+  # Visual Feedback Options
+  visual_feedback: true   # Show visual overlays (click indicators, bbox highlights, labels)
+  slow_mo: 0              # Slow motion delay in milliseconds (0 = disabled, 500 = half speed)
+
+# Automation Configuration
+automation:
+  max_steps: 10
+  auto_close: false
+  results_dir: poc_results/agent
+
+# OCR Configuration
+ocr:
+  text_threshold: 0.8
+  cleanup_enabled: true
+
+# Vision Configuration
+vision:
+  image_detail: low  # Use "low" for screen tasks to save tokens
+  output_coord_in_ratio: false  # Use pixel coordinates

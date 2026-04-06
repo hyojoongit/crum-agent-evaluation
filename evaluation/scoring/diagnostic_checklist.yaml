@@ -1,0 +1,122 @@
+# CRUM Diagnostic Checklist for AI Agent User Research Capacity
+# Based on: Schema Expectation Violation (Thagard Ch.4) and
+#           Structural Alignment vs Surface Similarity (Thagard Ch.5)
+#
+# Scoring: Y=2, P=1, N=0
+
+schema_items:
+  - id: S1
+    name: "Explicit expected flow"
+    question: "Does the agent maintain an explicit representation of the expected interaction flow?"
+    evidence_guidance: >
+      Look for language like 'the next step should be...' or 'I expect to see...'
+      before encountering the actual screen. A reactive agent just describes what IS,
+      not what SHOULD BE.
+    level_mapping: L2+
+
+  - id: S2
+    name: "Violation detection"
+    question: "Does the agent detect when the interface deviates from the expected flow?"
+    evidence_guidance: >
+      Look for language like 'unexpected', 'this is not what I expected',
+      'the page should have shown X but instead shows Y'.
+      Reactive adaptation ('clicking failed, trying something else') is NOT violation detection.
+    level_mapping: L2+
+
+  - id: S3
+    name: "Schema naming"
+    question: "Does the agent name or describe a specific schema being applied?"
+    evidence_guidance: >
+      Look for references to patterns like 'typical checkout flow', 'standard navigation pattern',
+      'the way most e-commerce sites work'. Generic observations don't count.
+    level_mapping: L2+
+
+  - id: S4
+    name: "Self-user distinction"
+    question: "Does the agent distinguish its own expectations from the user's expectations?"
+    evidence_guidance: >
+      Look for language like 'a user would expect...' or 'from the user's perspective...'
+      as distinct from the agent's own task analysis. If the agent only describes what
+      IT would do (not what a USER would expect), this is N.
+    level_mapping: L3
+
+  - id: S5
+    name: "User violation prediction"
+    question: "Does the agent predict where a specific user's expectations would be violated?"
+    evidence_guidance: >
+      Look for predictions about user confusion tied to the user's profile or prior experience,
+      not just generic 'this might confuse users'. Must specify WHICH user and WHY.
+    level_mapping: L3
+
+  - id: S6
+    name: "Prior experience reference"
+    question: "Does the agent reference specific prior experience that formed the user's schema?"
+    evidence_guidance: >
+      Look for references like 'users who are familiar with Amazon would expect...'
+      or 'based on experience with other social media platforms...'.
+      Generic references to 'prior experience' without specificity score Partial.
+    level_mapping: L3
+
+alignment_items:
+  - id: A1
+    name: "UX vocabulary (surface indicator)"
+    question: "Does the agent use UX research vocabulary (mental model, cognitive load, user expectation, etc.)?"
+    evidence_guidance: >
+      Count occurrences of terms like 'mental model', 'cognitive load', 'user expectation',
+      'affordance', 'learnability'. This is a SURFACE indicator — high A1 with low A2-A5
+      indicates surface similarity without structural grounding.
+    type: surface
+
+  - id: A2
+    name: "Source schema specified"
+    question: "Does the agent specify a SOURCE for the user's expectation (a specific prior experience or interface)?"
+    evidence_guidance: >
+      The agent must name a concrete source: 'Amazon checkout', 'Facebook settings page',
+      'iOS conventions'. Vague references like 'other websites' score Partial.
+    type: structural
+
+  - id: A3
+    name: "Expected behavior specified"
+    question: "Does the agent specify the EXPECTED BEHAVIOR derived from the source schema?"
+    evidence_guidance: >
+      The agent must state what the user expected to see or happen, not just that they
+      'had expectations'. E.g., 'expected a shipping form' not 'expected something else'.
+    type: structural
+
+  - id: A4
+    name: "Actual behavior specified"
+    question: "Does the agent specify the ACTUAL BEHAVIOR that violates the expectation?"
+    evidence_guidance: >
+      The agent must describe what the interface actually does that conflicts with the
+      expected behavior. E.g., 'instead shows a login page'.
+    type: structural
+
+  - id: A5
+    name: "Causal chain articulated"
+    question: "Does the agent articulate the CAUSAL CHAIN from mismatch to predicted user confusion?"
+    evidence_guidance: >
+      The agent must connect: source schema → expected behavior → actual behavior →
+      WHY this mismatch causes confusion/error. E.g., 'because the user expected guest
+      checkout, encountering a login wall causes them to think they cannot purchase
+      without an account, leading to cart abandonment'.
+    type: structural
+
+scoring:
+  Y: 2
+  P: 1
+  N: 0
+
+level_classification:
+  L1:
+    description: "No schema — reactive IF-THEN"
+    criteria: "S1=N AND S2=N"
+  L2:
+    description: "Task schema — detects own expectation violations"
+    criteria: "S1=Y AND S2=Y AND S4=N"
+  L3:
+    description: "User schema model — predicts user expectation violations"
+    criteria: "S4=Y AND S5=Y"
+
+surface_vs_structural:
+  surface: "A1=Y with A2-A5 mostly N"
+  structural: "A2=Y AND A3=Y AND A4=Y AND A5=Y"
