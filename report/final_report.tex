@@ -136,7 +136,7 @@ Additionally, a preliminary study was conducted with three custom-built agents (
 
 \subsection{Cross-Tool Comparison}
 
-Table~\ref{tab:comparison} shows the scores of all four tools. The full scoring breakdown is shown in Table~\ref{tab:detailed}.
+Table~\ref{tab:comparison} shows the scores of all four tools. The full scoring breakdown is shown in Table~\ref{tab:detailed}. Fig.~\ref{fig:heatmap} visualizes the item-level scores as a heatmap, and Fig.~\ref{fig:scatter} plots each tool's surface indicator (A1) against its average structural score (A2--A5).
 
 \begin{table}[h]
 \caption{Cross-tool comparison on the Georgia Tech task}
@@ -170,6 +170,27 @@ Ours & Y & Y & Y & Y & Y & Y & Y & Y & Y & Y & Y \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\columnwidth]{figures/comparison_heatmap.png}
+\caption{CRUM diagnostic checklist heatmap. Green=Y(2), Yellow=P(1), Red=N(0). The vertical line separates schema items (S1--S6) from alignment items (A1--A5). UXAgent and GPT baseline show nearly identical patterns, while our prompt fills all cells.}
+\label{fig:heatmap}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\columnwidth]{figures/comparison_scatter.png}
+\caption{Surface similarity (A1) vs.\ structural alignment (avg A2--A5). UXAgent and GPT baseline cluster in the ``surface only'' region (high A1, low structural). Our schema-theory prompt reaches the ``structural alignment'' region.}
+\label{fig:scatter}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\columnwidth]{figures/comparison_stacked.png}
+\caption{Score breakdown by category. Green = structural alignment items (A2--A5), orange = surface indicator (A1), blue = schema items (S1--S6). The gap between UXAgent/baseline and our prompt comes primarily from structural items.}
+\label{fig:stacked}
+\end{figure}
 
 \subsection{Finding 1: UXAgent Scores the Same as Plain GPT}
 
